@@ -35,6 +35,17 @@ int    bacaAngka(string prompt, int minimal, int maksimal);
 int    konversiJam(string s);                                       // "07:30" -> 450, tidak sah -> -1
 bool   simpanPenerbangan(ListParent &L, adrNode &root, string kode, infotypeChild x);
 void   tampilPenerbanganDiNode(adrNode N, ListParent L);
-void   tampilMenu();
+
+// ---------- Menu bertingkat: 1 = MLL, 2 = BST, 3 = Fitur ----------
+void tampilMenuUtama();
+void tampilMenuMLL();
+void tampilMenuBST();
+void tampilMenuFitur();
+void jalankanMenuMLL(int pilihan, ListParent &L, adrNode &root);
+void jalankanMenuBST(int pilihan, ListParent L, adrNode root);
+void jalankanMenuFitur(int pilihan, ListParent &L, adrNode &root);
+void menuMLL(ListParent &L, adrNode &root);
+void menuBST(ListParent L, adrNode root);
+void menuFitur(ListParent &L, adrNode &root);
 
 #endif

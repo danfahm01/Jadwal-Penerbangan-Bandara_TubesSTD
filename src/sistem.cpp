@@ -395,13 +395,23 @@ void tampilPenerbanganDiNode(adrNode N, ListParent L) {
     }
 }
 
-void tampilMenu() {
+void tampilMenuUtama() {
     // I.S. : -
     // F.S. : daftar menu utama tampil di layar
     cout << "\n==================================================" << endl;
     cout << "     AIRPORT MANAGEMENT SYSTEM - JADWAL BANDARA" << endl;
     cout << "==================================================" << endl;
-    cout << " DATA MASKAPAI & PENERBANGAN (MLL)" << endl;
+    cout << "  1. DATA MASKAPAI & PENERBANGAN (MLL)" << endl;
+    cout << "  2. JADWAL (BST)" << endl;
+    cout << "  3. FITUR" << endl;
+    cout << "  0. Keluar" << endl;
+    cout << "--------------------------------------------------" << endl;
+}
+
+void tampilMenuMLL() {
+    // I.S. : -
+    // F.S. : daftar submenu MLL tampil di layar
+    cout << "\n======= DATA MASKAPAI & PENERBANGAN (MLL) ========" << endl;
     cout << "  1. Tambah maskapai" << endl;
     cout << "  2. Tambah penerbangan" << endl;
     cout << "  3. Tampilkan maskapai beserta penerbangannya" << endl;
@@ -409,28 +419,41 @@ void tampilMenu() {
     cout << "  5. Cari maskapai" << endl;
     cout << "  6. Cari penerbangan" << endl;
     cout << "  7. Cek relasi maskapai - penerbangan" << endl;
-    cout << " PENGHAPUSAN & PERUBAHAN" << endl;
-    cout << "  8. Hapus maskapai" << endl;
-    cout << "  9. Batalkan / hapus penerbangan" << endl;
-    cout << " 10. Hapus relasi maskapai - penerbangan" << endl;
-    cout << " 11. Delay penerbangan" << endl;
-    cout << " JADWAL (BST)" << endl;
-    cout << " 12. Jadwal keberangkatan terurut" << endl;
-    cout << " 13. Penerbangan dalam rentang jam" << endl;
-    cout << " 14. Cari jadwal berdasarkan jam" << endl;
-    cout << " 15. Traversal in-order, pre-order, post-order" << endl;
-    cout << " 16. Statistik BST (min, max, tinggi, jumlah node)" << endl;
-    cout << " 17. Cek slot bentrok sebuah penerbangan" << endl;
-    cout << " STATISTIK" << endl;
-    cout << " 18. Maskapai terbanyak & tujuan terpopuler" << endl;
-    cout << " 19. Penerbangan alternatif dari maskapai lain" << endl;
-    cout << "  0. Keluar" << endl;
+    cout << "  0. Kembali ke menu utama" << endl;
     cout << "--------------------------------------------------" << endl;
 }
 
-void jalankanMenu(int pilihan, ListParent &L, adrNode &root) {
-    // I.S. : pilihan adalah nomor menu 0..19, L dan root terdefinisi
-    // F.S. : aksi sesuai pilihan dijalankan; L dan root mungkin berubah
+void tampilMenuBST() {
+    // I.S. : -
+    // F.S. : daftar submenu BST tampil di layar
+    cout << "\n================== JADWAL (BST) ==================" << endl;
+    cout << "  1. Jadwal keberangkatan terurut" << endl;
+    cout << "  2. Penerbangan dalam rentang jam" << endl;
+    cout << "  3. Cari jadwal berdasarkan jam" << endl;
+    cout << "  4. Traversal in-order, pre-order, post-order" << endl;
+    cout << "  5. Statistik BST (min, max, tinggi, jumlah node)" << endl;
+    cout << "  0. Kembali ke menu utama" << endl;
+    cout << "--------------------------------------------------" << endl;
+}
+
+void tampilMenuFitur() {
+    // I.S. : -
+    // F.S. : daftar submenu fitur tampil di layar
+    cout << "\n===================== FITUR ======================" << endl;
+    cout << "  1. Maskapai terbanyak & tujuan terpopuler" << endl;
+    cout << "  2. Penerbangan alternatif dari maskapai lain" << endl;
+    cout << "  3. Cek slot bentrok sebuah penerbangan" << endl;
+    cout << "  4. Delay penerbangan" << endl;
+    cout << "  5. Batalkan / hapus penerbangan" << endl;
+    cout << "  6. Hapus relasi maskapai - penerbangan" << endl;
+    cout << "  7. Hapus maskapai" << endl;
+    cout << "  0. Kembali ke menu utama" << endl;
+    cout << "--------------------------------------------------" << endl;
+}
+
+void jalankanMenuMLL(int pilihan, ListParent &L, adrNode &root) {
+    // I.S. : pilihan adalah nomor submenu 0..7, L dan root terdefinisi
+    // F.S. : aksi MLL sesuai pilihan dijalankan; L dan root mungkin berubah
     if (pilihan == 1) {
         tambahMaskapai(L);
 
@@ -482,35 +505,17 @@ void jalankanMenu(int pilihan, ListParent &L, adrNode &root) {
         } else {
             cout << nomor << " tidak dioperasikan oleh " << kode << " (tidak berelasi)." << endl;
         }
+    }
+}
 
-    } else if (pilihan == 8) {
-        string kode = hurufBesar(bacaTeks("Kode maskapai yang dihapus : "));
-        hapusMaskapai(L, root, kode);
-
-    } else if (pilihan == 9) {
-        string nomor = hurufBesar(bacaTeks("Nomor penerbangan yang dibatalkan : "));
-        batalkanPenerbangan(L, root, nomor);
-
-    } else if (pilihan == 10) {
-        string kode = hurufBesar(bacaTeks("Kode maskapai     : "));
-        string nomor = hurufBesar(bacaTeks("Nomor penerbangan : "));
-        hapusRelasi(L, root, kode, nomor);
-
-    } else if (pilihan == 11) {
-        string nomor = hurufBesar(bacaTeks("Nomor penerbangan yang ditunda : "));
-        if (findParentOfChild(L, nomor) == nullptr) {
-            cout << "  [!] Penerbangan " << nomor << " tidak ditemukan." << endl;
-        } else {
-            cout << "Masukkan jam keberangkatan baru." << endl;
-            int jamBaru = bacaJam();
-            delayPenerbangan(L, root, nomor, jamBaru);
-        }
-
-    } else if (pilihan == 12) {
+void jalankanMenuBST(int pilihan, ListParent L, adrNode root) {
+    // I.S. : pilihan adalah nomor submenu 0..5, L dan root terdefinisi
+    // F.S. : aksi BST sesuai pilihan dijalankan; L dan root tidak berubah
+    if (pilihan == 1) {
         cout << "\n--- Jadwal Keberangkatan Terurut ---" << endl;
         tampilJadwal(root, L);
 
-    } else if (pilihan == 13) {
+    } else if (pilihan == 2) {
         cout << "Jam awal." << endl;
         int awal = bacaJam();
         cout << "Jam akhir." << endl;
@@ -522,7 +527,7 @@ void jalankanMenu(int pilihan, ListParent &L, adrNode &root) {
             tampilRentang(root, L, awal, akhir);
         }
 
-    } else if (pilihan == 14) {
+    } else if (pilihan == 3) {
         int jam = bacaJam();
         adrNode N = findNode(root, jam);
         if (N == nullptr) {
@@ -531,7 +536,7 @@ void jalankanMenu(int pilihan, ListParent &L, adrNode &root) {
             tampilPenerbanganDiNode(N, L);
         }
 
-    } else if (pilihan == 15) {
+    } else if (pilihan == 4) {
         if (root == nullptr) {
             cout << "Jadwal masih kosong." << endl;
         } else {
@@ -540,7 +545,7 @@ void jalankanMenu(int pilihan, ListParent &L, adrNode &root) {
             cout << "Post-order : "; postOrder(root); cout << endl;
         }
 
-    } else if (pilihan == 16) {
+    } else if (pilihan == 5) {
         if (root == nullptr) {
             cout << "Jadwal masih kosong. Tinggi 0, jumlah node 0." << endl;
         } else {
@@ -549,8 +554,22 @@ void jalankanMenu(int pilihan, ListParent &L, adrNode &root) {
             cout << "Tinggi pohon       : " << treeHeight(root) << endl;
             cout << "Jumlah node (jam)  : " << countNode(root) << endl;
         }
+    }
+}
 
-    } else if (pilihan == 17) {
+void jalankanMenuFitur(int pilihan, ListParent &L, adrNode &root) {
+    // I.S. : pilihan adalah nomor submenu 0..7, L dan root terdefinisi
+    // F.S. : fitur sesuai pilihan dijalankan; L dan root mungkin berubah
+    if (pilihan == 1) {
+        maskapaiTerbanyak(L);
+        tujuanTerpopuler(L);
+
+    } else if (pilihan == 2) {
+        string tujuan = hurufBesar(bacaTeks("Tujuan                    : "));
+        string kodeAsal = hurufBesar(bacaTeks("Kode maskapai yang dihindari : "));
+        cariAlternatif(L, tujuan, kodeAsal);
+
+    } else if (pilihan == 3) {
         string nomor = hurufBesar(bacaTeks("Nomor penerbangan : "));
         adrParent P = findParentOfChild(L, nomor);
         if (P == nullptr) {
@@ -564,15 +583,73 @@ void jalankanMenu(int pilihan, ListParent &L, adrNode &root) {
             }
         }
 
-    } else if (pilihan == 18) {
-        maskapaiTerbanyak(L);
-        tujuanTerpopuler(L);
+    } else if (pilihan == 4) {
+        string nomor = hurufBesar(bacaTeks("Nomor penerbangan yang ditunda : "));
+        if (findParentOfChild(L, nomor) == nullptr) {
+            cout << "  [!] Penerbangan " << nomor << " tidak ditemukan." << endl;
+        } else {
+            cout << "Masukkan jam keberangkatan baru." << endl;
+            int jamBaru = bacaJam();
+            delayPenerbangan(L, root, nomor, jamBaru);
+        }
 
-    } else if (pilihan == 19) {
-        string tujuan = hurufBesar(bacaTeks("Tujuan                    : "));
-        string kodeAsal = hurufBesar(bacaTeks("Kode maskapai yang dihindari : "));
-        cariAlternatif(L, tujuan, kodeAsal);
+    } else if (pilihan == 5) {
+        string nomor = hurufBesar(bacaTeks("Nomor penerbangan yang dibatalkan : "));
+        batalkanPenerbangan(L, root, nomor);
 
+    } else if (pilihan == 6) {
+        string kode = hurufBesar(bacaTeks("Kode maskapai     : "));
+        string nomor = hurufBesar(bacaTeks("Nomor penerbangan : "));
+        hapusRelasi(L, root, kode, nomor);
+
+    } else if (pilihan == 7) {
+        string kode = hurufBesar(bacaTeks("Kode maskapai yang dihapus : "));
+        hapusMaskapai(L, root, kode);
+    }
+}
+
+void menuMLL(ListParent &L, adrNode &root) {
+    // I.S. : L dan root terdefinisi
+    // F.S. : submenu tampil berulang sampai pengguna memilih 0 (kembali ke menu utama)
+    int pilihan = 0;
+    do {
+        tampilMenuMLL();
+        pilihan = bacaAngka("Pilih menu MLL (0-7) : ", 0, 7);
+        jalankanMenuMLL(pilihan, L, root);
+    } while (pilihan != 0);
+}
+
+void menuBST(ListParent L, adrNode root) {
+    // I.S. : L dan root terdefinisi
+    // F.S. : submenu tampil berulang sampai pengguna memilih 0 (kembali ke menu utama)
+    int pilihan = 0;
+    do {
+        tampilMenuBST();
+        pilihan = bacaAngka("Pilih menu BST (0-5) : ", 0, 5);
+        jalankanMenuBST(pilihan, L, root);
+    } while (pilihan != 0);
+}
+
+void menuFitur(ListParent &L, adrNode &root) {
+    // I.S. : L dan root terdefinisi
+    // F.S. : submenu tampil berulang sampai pengguna memilih 0 (kembali ke menu utama)
+    int pilihan = 0;
+    do {
+        tampilMenuFitur();
+        pilihan = bacaAngka("Pilih menu Fitur (0-7) : ", 0, 7);
+        jalankanMenuFitur(pilihan, L, root);
+    } while (pilihan != 0);
+}
+
+void jalankanMenu(int pilihan, ListParent &L, adrNode &root) {
+    // I.S. : pilihan adalah nomor menu utama 0..3, L dan root terdefinisi
+    // F.S. : submenu sesuai pilihan dijalankan; L dan root mungkin berubah
+    if (pilihan == 1) {
+        menuMLL(L, root);
+    } else if (pilihan == 2) {
+        menuBST(L, root);
+    } else if (pilihan == 3) {
+        menuFitur(L, root);
     } else if (pilihan == 0) {
         cout << "Terima kasih. Program selesai." << endl;
     }
@@ -580,11 +657,11 @@ void jalankanMenu(int pilihan, ListParent &L, adrNode &root) {
 
 void menuUtama(ListParent &L, adrNode &root) {
     // I.S. : L dan root terdefinisi
-    // F.S. : menu tampil berulang sampai pengguna memilih 0 (keluar)
+    // F.S. : menu utama tampil berulang sampai pengguna memilih 0 (keluar)
     int pilihan = 0;
     do {
-        tampilMenu();
-        pilihan = bacaAngka("Pilih menu (0-19) : ", 0, 19);
+        tampilMenuUtama();
+        pilihan = bacaAngka("Pilih menu (0-3) : ", 0, 3);
         jalankanMenu(pilihan, L, root);
     } while (pilihan != 0);
 }
