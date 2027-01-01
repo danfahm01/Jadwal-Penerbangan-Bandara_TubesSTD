@@ -1,41 +1,45 @@
 #ifndef PENERBANGAN_H
 #define PENERBANGAN_H
 
+#include <iostream>
 #include <string>
 
 using namespace std;
 
-struct infotypePenerbangan {
-    string nomorPenerbangan;
+struct infotypeChild {
+    string nomor;
     string tujuan;
-    int jamBerangkat;
+    int jam;
     int kapasitas;
 };
 
-typedef struct elmPenerbangan *adrPenerbangan;
+typedef struct elmChild *adrChild;
 
-struct elmPenerbangan {
-    infotypePenerbangan info;
-    adrPenerbangan next;
+struct elmChild {
+    infotypeChild info;
+    adrChild next;
 };
 
-adrPenerbangan createPenerbangan(infotypePenerbangan data);
+struct ListChild {
+    adrChild first;
+};
 
-void insertLastPenerbangan(
-    adrPenerbangan &first,
-    adrPenerbangan P
-);
+void createListChild(ListChild &LC);
 
-adrPenerbangan searchPenerbangan(
-    adrPenerbangan first,
-    string nomorPenerbangan
-);
+adrChild createElmChild(infotypeChild x);
 
-void deletePenerbangan(
-    adrPenerbangan &first,
-    string nomorPenerbangan
-);
+void insertFirstChild(ListChild &LC, adrChild C);
 
-void showPenerbangan(adrPenerbangan first);
+adrChild findChild(ListChild LC, string nomor);
+
+void detachChild(ListChild &LC, string nomor, adrChild &C);
+
+void deleteChild(ListChild &LC, string nomor);
+
+int countChild(ListChild LC);
+
+void showListChild(ListChild LC);
+
+string formatJam(int menit);
 
 #endif

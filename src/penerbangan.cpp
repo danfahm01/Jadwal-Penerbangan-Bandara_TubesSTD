@@ -1,111 +1,108 @@
 #include "../include/penerbangan.h"
-#include <iostream>
 
-using namespace std;
-
-adrPenerbangan createPenerbangan(infotypePenerbangan data) {
-    adrPenerbangan P = new elmPenerbangan;
-
-    P->info = data;
-    P->next = NULL;
-
-    return P;
+void createListChild(ListChild &LC) {
+    LC.first = NULL;
 }
 
-void insertLastPenerbangan(
-    adrPenerbangan &first,
-    adrPenerbangan P
-) {
-    if (first == NULL) {
-        first = P;
-    } else {
-        adrPenerbangan Q = first;
+adrChild createElmChild(infotypeChild x) {
+    adrChild C = new elmChild;
 
-        while (Q->next != NULL) {
-            Q = Q->next;
+    C->info = x;
+    C->next = NULL;
+
+    return C;
+}
+
+void insertFirstChild(ListChild &LC, adrChild C) {
+    C->next = LC.first;
+    LC.first = C;
+}
+
+adrChild findChild(ListChild LC, string nomor) {
+    adrChild C = LC.first;
+
+    while (C != NULL && C->info.nomor != nomor) {
+        C = C->next;
+    }
+
+    return C;
+}
+
+void detachChild(ListChild &LC, string nomor, adrChild &C) {
+    adrChild Q = NULL;
+    C = LC.first;
+
+    while (C != NULL && C->info.nomor != nomor) {
+        Q = C;
+        C = C->next;
+    }
+
+    if (C != NULL) {
+        if (Q == NULL) {
+            LC.first = C->next;
+        } else {
+            Q->next = C->next;
         }
 
-        Q->next = P;
+        C->next = NULL;
     }
 }
 
-adrPenerbangan searchPenerbangan(
-    adrPenerbangan first,
-    string nomorPenerbangan
-) {
-    adrPenerbangan P = first;
+void deleteChild(ListChild &LC, string nomor) {
+    adrChild C = NULL;
 
-    while (P != NULL) {
-        if (P->info.nomorPenerbangan == nomorPenerbangan) {
-            return P;
-        }
+    detachChild(LC, nomor, C);
 
-        P = P->next;
+    if (C != NULL) {
+        delete C;
     }
-
-    return NULL;
 }
 
-void deletePenerbangan(
-    adrPenerbangan &first,
-    string nomorPenerbangan
-) {
-    adrPenerbangan P = first;
-    adrPenerbangan Q = NULL;
+int countChild(ListChild LC) {
+    int jumlah = 0;
+    adrChild C = LC.first;
 
-    while (
-        P != NULL &&
-        P->info.nomorPenerbangan != nomorPenerbangan
-    ) {
-        Q = P;
-        P = P->next;
+    while (C != NULL) {
+        jumlah++;
+        C = C->next;
     }
 
-    if (P == NULL) {
-        cout << "Penerbangan tidak ditemukan!" << endl;
-        return;
-    }
-
-    if (P == first) {
-        first = P->next;
-    } else {
-        Q->next = P->next;
-    }
-
-    P->next = NULL;
-    delete P;
-
-    cout << "Penerbangan berhasil dihapus!" << endl;
+    return jumlah;
 }
 
-void showPenerbangan(adrPenerbangan first) {
-    adrPenerbangan P = first;
+void showListChild(ListChild LC) {
+    adrChild C = LC.first;
 
-    if (P == NULL) {
-        cout << "Belum ada penerbangan." << endl;
-        return;
+    if (C == NULL) {
+        cout << "  Belum ada penerbangan." << endl;
     }
 
-    while (P != NULL) {
-        int jam = P->info.jamBerangkat / 60;
-        int menit = P->info.jamBerangkat % 60;
+    while (C != NULL) {
+        cout << "  - " << C->info.nomor
+             << " | " << C->info.tujuan
+             << " | " << formatJam(C->info.jam)
+             << " | " << C->info.kapasitas << " kursi" << endl;
 
-        cout << "Nomor Penerbangan : "
-             << P->info.nomorPenerbangan << endl;
-
-        cout << "Tujuan           : "
-             << P->info.tujuan << endl;
-
-        cout << "Jam Berangkat    : "
-             << jam << ":"
-             << (menit < 10 ? "0" : "")
-             << menit << endl;
-
-        cout << "Kapasitas        : "
-             << P->info.kapasitas << endl;
-
-        cout << "-----------------------------" << endl;
-
-        P = P->next;
+        C = C->next;
     }
+}
+
+string formatJam(int menit) {
+    int jam = menit / 60;
+    int sisa = menit % 60;
+    string hasil = "";
+
+    if (jam < 10) {
+        hasil = hasil + "0";
+    }
+
+    hasil = hasil + to_string(jam) + ":";
+
+    if (sisa < 10) {
+        hasil = hasil + "0";
+    }
+
+    hasil = hasil + to_string(sisa);
+
+    return hasil;
 }
