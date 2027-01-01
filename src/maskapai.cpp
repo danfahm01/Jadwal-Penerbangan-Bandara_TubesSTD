@@ -1,25 +1,24 @@
-#include "../include/penerbangan.h"
-#include <iostream>
+#include "../include/maskapai.h"
 
-using namespace std;
+void createListParent(ListParent &L) {
+    L.first = NULL;
+}
 
-adrPenerbangan createPenerbangan(infotypePenerbangan data) {
-    adrPenerbangan P = new elmPenerbangan;
+adrParent createElmParent(infotypeParent x) {
+    adrParent P = new elmParent;
 
-    P->info = data;
+    P->info = x;
+    createListChild(P->child);
     P->next = NULL;
 
     return P;
 }
 
-void insertLastPenerbangan(
-    adrPenerbangan &first,
-    adrPenerbangan P
-) {
-    if (first == NULL) {
-        first = P;
+void insertLastParent(ListParent &L, adrParent P) {
+    if (L.first == NULL) {
+        L.first = P;
     } else {
-        adrPenerbangan Q = first;
+        adrParent Q = L.first;
 
         while (Q->next != NULL) {
             Q = Q->next;
@@ -29,83 +28,113 @@ void insertLastPenerbangan(
     }
 }
 
-adrPenerbangan searchPenerbangan(
-    adrPenerbangan first,
-    string nomorPenerbangan
-) {
-    adrPenerbangan P = first;
+adrParent findParent(ListParent L, string kode) {
+    adrParent P = L.first;
+
+    while (P != NULL && P->info.kode != kode) {
+        P = P->next;
+    }
+
+    return P;
+}
+
+void deleteParent(ListParent &L, string kode) {
+    adrParent P = L.first;
+    adrParent Q = NULL;
+
+    while (P != NULL && P->info.kode != kode) {
+        Q = P;
+        P = P->next;
+    }
+
+    if (P != NULL) {
+        while (P->child.first != NULL) {
+            deleteChild(P->child, P->child.first->info.nomor);
+        }
+
+        if (Q == NULL) {
+            L.first = P->next;
+        } else {
+            Q->next = P->next;
+        }
+
+        P->next = NULL;
+        delete P;
+    }
+}
+
+adrParent findParentOfChild(ListParent L, string nomor) {
+    adrParent P = L.first;
+
+    while (P != NULL && findChild(P->child, nomor) == NULL) {
+        P = P->next;
+    }
+
+    return P;
+}
+
+bool isRelated(ListParent L, string kode, string nomor) {
+    adrParent P = findParent(L, kode);
+
+    return P != NULL && findChild(P->child, nomor) != NULL;
+}
+
+int countParentOfChild(ListParent L, string nomor) {
+    int jumlah = 0;
+    adrParent P = L.first;
 
     while (P != NULL) {
-        if (P->info.nomorPenerbangan == nomorPenerbangan) {
-            return P;
+        if (findChild(P->child, nomor) != NULL) {
+            jumlah++;
         }
 
         P = P->next;
     }
 
-    return NULL;
+    return jumlah;
 }
 
-void deletePenerbangan(
-    adrPenerbangan &first,
-    string nomorPenerbangan
-) {
-    adrPenerbangan P = first;
-    adrPenerbangan Q = NULL;
-
-    while (
-        P != NULL &&
-        P->info.nomorPenerbangan != nomorPenerbangan
-    ) {
-        Q = P;
-        P = P->next;
-    }
+void showAllParent(ListParent L) {
+    adrParent P = L.first;
 
     if (P == NULL) {
-        cout << "Penerbangan tidak ditemukan!" << endl;
-        return;
-    }
-
-    if (P == first) {
-        first = P->next;
-    } else {
-        Q->next = P->next;
-    }
-
-    P->next = NULL;
-    delete P;
-
-    cout << "Penerbangan berhasil dihapus!" << endl;
-}
-
-void showPenerbangan(adrPenerbangan first) {
-    adrPenerbangan P = first;
-
-    if (P == NULL) {
-        cout << "Belum ada penerbangan." << endl;
-        return;
+        cout << "Belum ada maskapai." << endl;
     }
 
     while (P != NULL) {
-        int jam = P->info.jamBerangkat / 60;
-        int menit = P->info.jamBerangkat % 60;
+        cout << "[" << P->info.kode << "] " << P->info.nama
+             << " (" << P->info.negara << ") - "
+             << countChild(P->child) << " penerbangan" << endl;
 
-        cout << "Nomor Penerbangan : "
-             << P->info.nomorPenerbangan << endl;
-
-        cout << "Tujuan           : "
-             << P->info.tujuan << endl;
-
-        cout << "Jam Berangkat    : "
-             << jam << ":"
-             << (menit < 10 ? "0" : "")
-             << menit << endl;
-
-        cout << "Kapasitas        : "
-             << P->info.kapasitas << endl;
-
-        cout << "-----------------------------" << endl;
+        showListChild(P->child);
 
         P = P->next;
+    }
+}
+
+void showAllChild(ListParent L) {
+    int jumlah = 0;
+    adrParent P = L.first;
+
+    while (P != NULL) {
+        adrChild C = P->child.first;
+
+        while (C != NULL) {
+            cout << "  - " << C->info.nomor
+                 << " | " << C->info.tujuan
+                 << " | " << formatJam(C->info.jam)
+                 << " | " << C->info.kapasitas << " kursi"
+                 << " | " << P->info.nama
+                 << " (" << P->info.kode << ")" << endl;
+
+            jumlah++;
+            C = C->next;
+        }
+
+        P = P->next;
+    }
+
+    if (jumlah == 0) {
+        cout << "Belum ada penerbangan." << endl;
     }
 }

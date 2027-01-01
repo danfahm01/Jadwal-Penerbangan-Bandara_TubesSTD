@@ -1,50 +1,48 @@
 #ifndef MASKAPAI_H
 #define MASKAPAI_H
 
+#include <iostream>
 #include <string>
 #include "penerbangan.h"
 
 using namespace std;
 
-struct infotypeMaskapai {
-    string kodeMaskapai;
-    string namaMaskapai;
+struct infotypeParent {
+    string kode;
+    string nama;
     string negara;
 };
 
-typedef struct elmMaskapai *adrMaskapai;
+typedef struct elmParent *adrParent;
 
-struct elmMaskapai {
-    infotypeMaskapai info;
-    adrMaskapai next;
-    adrPenerbangan firstChild;
+struct elmParent {
+    infotypeParent info;
+    ListChild child;
+    adrParent next;
 };
 
-struct ListMaskapai {
-    adrMaskapai first;
+struct ListParent {
+    adrParent first;
 };
 
-void createListMaskapai(ListMaskapai &L);
+void createListParent(ListParent &L);
 
-adrMaskapai createMaskapai(infotypeMaskapai data);
+adrParent createElmParent(infotypeParent x);
 
-void insertLastMaskapai(
-    ListMaskapai &L,
-    adrMaskapai P
-);
+void insertLastParent(ListParent &L, adrParent P);
 
-adrMaskapai searchMaskapai(
-    ListMaskapai L,
-    string kodeMaskapai
-);
+adrParent findParent(ListParent L, string kode);
 
-void deleteMaskapai(
-    ListMaskapai &L,
-    string kodeMaskapai
-);
+void deleteParent(ListParent &L, string kode);
 
-void showMaskapai(ListMaskapai L);
+adrParent findParentOfChild(ListParent L, string nomor);
 
-void showAll(ListMaskapai L);
+bool isRelated(ListParent L, string kode, string nomor);
+
+int countParentOfChild(ListParent L, string nomor);
+
+void showAllParent(ListParent L);
+
+void showAllChild(ListParent L);
 
 #endif
